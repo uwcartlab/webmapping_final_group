@@ -1,29 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width">
-            <title></title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#c5050c">
+        <meta name="description" content="Find microwaves, fridges, vending machines, computers, and printers across UW-Madison campus buildings.">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="UW Amenities">
+        <link rel="manifest" href="manifest.json">
+        <link rel="apple-touch-icon" href="img/icon-192.svg">
+        <title>UW-Madison Amenities</title>
 
-        <!--put your external stylesheet links here-->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.6.0/dist/leaflet.css">
+        <script src="https://cdn.tailwindcss.com"></script>
         <link rel="stylesheet" href="css/style.css">
-        <!--[if IE<9]>
-            <link rel="stylesheet" href="css/style.ie.css">
-        <![endif]-->
-
-         <!--you can also place internal styles here;
-             place these within <style> tags-->
-        
     </head>
 
-    <body>
-        <!--put your initial page content here-->
+    <body class="m-0 p-0 h-full font-sans">
+        <div id="search-container" class="absolute top-2.5 left-1/2 -translate-x-1/2 z-[1000] w-[calc(100%-130px)] max-w-[400px]">
+            <input type="text" id="search-bar" class="w-full px-3.5 py-2.5 text-base border-none rounded-lg shadow-md outline-none box-border" placeholder="Search buildings...">
+        </div>
 
-        <!--you can also use this space for internal scripts;
-        place these within <script> tags-->
+        <button id="help-button" type="button" aria-label="Help and information" class="absolute top-2.5 right-2.5 z-[1000] bg-white shadow-md rounded-lg w-[38px] h-[38px] flex items-center justify-center text-gray-700 font-semibold text-base cursor-pointer border-none">?</button>
 
-        <!--put your external script links here-->
-        <script type="text/javascript" src="js/main.js"></script>
+        <div id="filter-panel" class="absolute top-2.5 left-2.5 z-[1000] bg-white shadow-md rounded-lg overflow-hidden">
+            <div id="filter-toggle" class="w-[38px] h-[38px] flex items-center justify-center cursor-pointer text-gray-700" aria-label="Toggle filters">
+                <svg id="filter-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </div>
+            <div id="filter-list" style="display: none;" class="border-t border-gray-100 px-3 pb-2.5">
+                <div class="border-b border-gray-100 pb-2 mb-1.5 pt-2">
+                    <div class="text-[13px] font-medium text-gray-700 mb-1">Check open at</div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <select id="check-day" class="text-[13px] px-1.5 py-1 border border-gray-200 rounded outline-none bg-white">
+                            <option value="">Today</option>
+                            <option value="0">Sun</option>
+                            <option value="1">Mon</option>
+                            <option value="2">Tue</option>
+                            <option value="3">Wed</option>
+                            <option value="4">Thu</option>
+                            <option value="5">Fri</option>
+                            <option value="6">Sat</option>
+                        </select>
+                        <select id="check-time" class="text-[13px] px-1.5 py-1 border border-gray-200 rounded outline-none bg-white">
+                            <option value="">Current time</option>
+                            <option value="0">12 AM</option>
+                            <option value="1">1 AM</option>
+                            <option value="2">2 AM</option>
+                            <option value="3">3 AM</option>
+                            <option value="4">4 AM</option>
+                            <option value="5">5 AM</option>
+                            <option value="6">6 AM</option>
+                            <option value="7">7 AM</option>
+                            <option value="8">8 AM</option>
+                            <option value="9">9 AM</option>
+                            <option value="10">10 AM</option>
+                            <option value="11">11 AM</option>
+                            <option value="12">12 PM</option>
+                            <option value="13">1 PM</option>
+                            <option value="14">2 PM</option>
+                            <option value="15">3 PM</option>
+                            <option value="16">4 PM</option>
+                            <option value="17">5 PM</option>
+                            <option value="18">6 PM</option>
+                            <option value="19">7 PM</option>
+                            <option value="20">8 PM</option>
+                            <option value="21">9 PM</option>
+                            <option value="22">10 PM</option>
+                            <option value="23">11 PM</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+        <div id="building-sheet" class="hidden" role="dialog" aria-modal="false" aria-labelledby="sheet-title" aria-hidden="true">
+            <div id="sheet-handle" aria-hidden="true"></div>
+            <header id="sheet-header">
+                <button id="sheet-back" type="button" class="hidden" aria-label="Back">&larr;</button>
+                <h2 id="sheet-title"></h2>
+                <button id="sheet-close" type="button" aria-label="Close">&times;</button>
+            </header>
+            <div id="sheet-body"></div>
+        </div>
+
+        <div id="help-sheet" class="hidden" role="dialog" aria-modal="true" aria-labelledby="help-title" aria-hidden="true">
+            <header id="help-header">
+                <h2 id="help-title">About this app</h2>
+                <button id="help-close" type="button" aria-label="Close">&times;</button>
+            </header>
+            <div id="help-body">
+                <h3>About this app</h3>
+                <p>UW-Madison Amenities helps students find everyday essentials &mdash; microwaves, refrigerators, vending machines, public computer labs, and printers/copy machines &mdash; across academic buildings on campus. Use it to plan a quick lunch reheat between classes or find a printer when you need one.</p>
+
+                <h3>How to use</h3>
+                <ul>
+                    <li><strong>Search</strong> for a building by name using the bar at the top.</li>
+                    <li><strong>Filter</strong> by amenity type using the Filters menu in the top-left. Only buildings with the selected amenities will show colored dots.</li>
+                    <li><strong>Tap a building</strong> on the map to see its open/closed status, hours, and a list of available amenities.</li>
+                    <li><strong>Tap an amenity row</strong> in the building popup to see the floor and location of each one inside the building.</li>
+                    <li><strong>Find yourself</strong> by tapping the location button in the bottom-right corner to show your current position on the map.</li>
+                </ul>
+
+                <h3>Amenity legend</h3>
+                <div class="legend-row"><span class="legend-dot" style="background:#e74c3c"></span><span>Microwaves</span></div>
+                <div class="legend-row"><span class="legend-dot" style="background:#3498db"></span><span>Refrigerators</span></div>
+                <div class="legend-row"><span class="legend-dot" style="background:#2ecc71"></span><span>Vending Machines</span></div>
+                <div class="legend-row"><span class="legend-dot" style="background:#9b59b6"></span><span>Public Computer Labs</span></div>
+                <div class="legend-row"><span class="legend-dot" style="background:#f39c12"></span><span>Printers/Copy Machines</span></div>
+
+                <h3>Open/closed status</h3>
+                <p>Each building shows a green <strong>Open</strong> or red <strong>Closed</strong> badge based on the building's hours. Tap <em>Hours</em> in the popup to see the full weekly schedule.</p>
+                <p>Want to plan ahead? Use the <strong>Check open at</strong> day and time picker inside the Filters menu to see which buildings will be open at a future day or time. Choose <em>Current time</em> in the time dropdown to reset to the current time.</p>
+            </div>
+        </div>
+
+        <script type="text/javascript" src="https://unpkg.com/leaflet@1.6.0/dist/leaflet.js"></script>
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/d3-dsv@3"></script>
         <script type="text/javascript" src="lib/jquery-3.5.1.js"></script>
+        <script type="text/javascript" src="js/config.js"></script>
+        <script type="text/javascript" src="js/util.js"></script>
+        <script type="text/javascript" src="js/popup.js"></script>
+        <script type="text/javascript" src="js/map.js"></script>
+        <script type="text/javascript" src="js/data.js"></script>
+        <script type="text/javascript" src="js/buildings.js"></script>
+        <script type="text/javascript" src="js/filter.js"></script>
+        <script type="text/javascript" src="js/search.js"></script>
+        <script type="text/javascript" src="js/geolocation.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js').then(function (reg) {
+                    console.log('SW registered, scope:', reg.scope);
+                }).catch(function (err) {
+                    console.log('SW registration failed:', err);
+                });
+            });
+        }
+        </script>
     </body>
 </html>
