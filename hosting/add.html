@@ -1,0 +1,167 @@
+<!-- user page where you add and manage locations -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>CommonGood | Location Page Creation</title>
+        <link rel="stylesheet" href="../css/style.css?v=7">
+        <link rel="stylesheet" href="../lib/dist/leaflet.css?v=7">
+    </head>
+
+    <body class="hosting-create-page">
+        <div class="hosting-create-layout">
+            <!-- Left sidebar: hosting section navigation links. -->
+            <aside class="hosting-create-sidebar" aria-label="Hosting navigation">
+                <h2 class="hosting-create-brand">HOSTING:</h2>
+                <nav class="hosting-create-nav">
+                    <a class="hosting-create-nav-item" href="host-dashboard.html">Dashboard</a>
+                    <a class="hosting-create-nav-item is-active" href="add.html?mode=edit" aria-current="page">Your Locations</a>
+                    <a class="hosting-create-nav-item" href="reservation-calendar.html">Reservation Calendar</a>
+                    <a class="hosting-create-nav-item" href="your-events.html">Your Events</a>
+                </nav>
+            </aside>
+
+            <main class="hosting-create-main">
+                <!-- Page header with the section title and quick-action buttons. -->
+                <header class="hosting-create-topbar">
+                    <h1>Location Page Creation</h1>
+                    <div class="hosting-create-actions">
+                        <button class="hosting-create-action-btn" type="button">Set Location Hours</button>
+                        <button class="hosting-create-action-btn" type="button">Add Listing</button>
+                    </div>
+                </header>
+
+                <section class="hosting-create-grid">
+                    <!-- Map card: address search input, Center Map and Save Address buttons, and the Leaflet preview map. -->
+                    <article class="hosting-create-card hosting-create-card--map" aria-labelledby="map-box-title">
+                        <h2 id="map-box-title" class="hosting-box-title">Location Map Preview</h2>
+                        <div class="hosting-map-controls">
+                            <input id="location-query" type="text" placeholder="Enter address or place for map centering" list="location-suggestions" autocomplete="off">
+                            <datalist id="location-suggestions"></datalist>
+                            <button id="update-location-map" class="hosting-upload-btn" type="button">Center Map</button>
+                            <button id="save-address-btn" class="hosting-upload-btn hosting-upload-btn--save" type="button">Save Address</button>
+                        </div>
+                        <p id="save-address-status" class="hosting-address-status" hidden></p>
+                        <div class="hosting-map-panel" aria-label="Location preview map">
+                            <div id="location-preview-map" class="hosting-live-map" role="img" aria-label="Interactive preview map"></div>
+                        </div>
+                    </article>
+
+                    <!-- Services card: name and image inputs for adding services available at the location. -->
+                    <article class="hosting-create-card hosting-create-card--services" aria-labelledby="services-box-title">
+                        <h2 id="services-box-title" class="hosting-box-title">Services</h2>
+                        <div class="hosting-service-add">
+                            <input id="service-name" type="text" placeholder="Service name (e.g. 3D Printing)">
+                            <input id="service-details" type="text" placeholder="Short details (e.g. 2 available)">
+                            <input id="service-image-input" type="file" accept="image/*" aria-label="Upload service image">
+                            <button id="add-service-btn" class="hosting-upload-btn" type="button">+ Add Service</button>
+                        </div>
+                        <ul id="services-list" class="hosting-services-list"></ul>
+                    </article>
+
+                    <!-- Links and tools card: name, banner, profile photo, accordion panels for description, social links, QR code, and contact info. -->
+                    <article class="hosting-create-card hosting-create-card--meta" aria-labelledby="links-box-title">
+                        <h2 id="links-box-title" class="hosting-box-title">Links & Listing Tools</h2>
+                        <div class="hosting-meta-row">
+                            <span>Location:</span>
+                            <input id="loc-name" name="locationName" type="text" aria-label="Location name">
+                        </div>
+                        <div class="hosting-meta-row">
+                            <span>Banner Photo</span>
+                            <button class="hosting-upload-btn" id="banner-upload-btn" type="button">Upload</button>
+                            <input id="banner-input" type="file" accept="image/*" hidden aria-label="Choose banner photo">
+                        </div>
+                        <div class="hosting-meta-row">
+                            <span>Profile Photo</span>
+                            <button class="hosting-upload-btn" id="profile-photo-upload-btn" type="button">Upload</button>
+                            <input id="profile-photo-input" type="file" accept="image/*" hidden aria-label="Choose profile photo">
+                        </div>
+
+                        <div class="hosting-links-list" aria-label="Listing tool sections">
+                            <button class="hosting-tool-toggle" type="button" data-target="tool-description">Page Description</button>
+                            <div class="hosting-tool-panel" id="tool-description" hidden>
+                                <label for="location-page-description">Describe your location page</label>
+                                <textarea id="location-page-description" rows="3" placeholder="Tell visitors what this location offers, who it helps, and what to expect."></textarea>
+                                <button class="hosting-upload-btn" id="save-description-btn" type="button">Save Description</button>
+                                <p class="hosting-tool-preview" id="description-preview">No description saved yet.</p>
+                            </div>
+
+                            <button class="hosting-tool-toggle" type="button" data-target="tool-social">Social Media & Messaging Links</button>
+                            <div class="hosting-tool-panel" id="tool-social" hidden>
+                                <div class="hosting-inline-tool-row">
+                                    <select id="social-platform-select" aria-label="Social platform">
+                                        <option value="Instagram">Instagram</option>
+                                        <option value="Discord">Discord</option>
+                                        <option value="Facebook">Facebook</option>
+                                        <option value="WhatsApp">WhatsApp</option>
+                                        <option value="X">X</option>
+                                        <option value="TikTok">TikTok</option>
+                                        <option value="YouTube">YouTube</option>
+                                        <option value="Website">Website</option>
+                                    </select>
+                                    <input id="social-url-input" type="url" placeholder="https://...">
+                                </div>
+                                <button class="hosting-upload-btn" id="add-social-link-btn" type="button">Add Link</button>
+                                <ul class="hosting-tool-list" id="social-links-list"></ul>
+                            </div>
+
+                            <button class="hosting-tool-toggle" type="button" data-target="tool-qr">Location QR Code</button>
+                            <div class="hosting-tool-panel" id="tool-qr" hidden>
+                                <input id="location-site-url" type="url" placeholder="https://your-location-site.example">
+                                <button class="hosting-upload-btn" id="generate-qr-btn" type="button">Generate QR</button>
+                                <div class="hosting-qr-output" id="qr-output-wrap" hidden>
+                                    <img id="location-qr-image" alt="Generated location QR code">
+                                </div>
+                            </div>
+
+                            <button class="hosting-tool-toggle" type="button" data-target="tool-contact">Public Contact Info</button>
+                            <div class="hosting-tool-panel" id="tool-contact" hidden>
+                                <input id="public-contact-email" type="email" placeholder="Public email (optional)">
+                                <input id="public-contact-phone" type="tel" placeholder="Public phone (optional)">
+                                <select id="contact-preference" aria-label="Preferred contact method">
+                                    <option value="No preference">No preference</option>
+                                    <option value="Email preferred">Email preferred</option>
+                                    <option value="Phone preferred">Phone preferred</option>
+                                    <option value="DM preferred">Social DM preferred</option>
+                                </select>
+                                <textarea id="contact-notes" rows="2" placeholder="Contact preference notes (optional)"></textarea>
+                                <button class="hosting-upload-btn" id="save-contact-btn" type="button">Save Contact Info</button>
+                                <p class="hosting-tool-preview" id="contact-preview">No public contact info saved yet.</p>
+                            </div>
+                        </div>
+
+                        <div class="hosting-host-preview">
+                            <img id="listing-avatar" class="hosting-host-avatar" src="../img/avatar-placeholder.svg" alt="Hosting profile photo preview">
+                            <p id="listing-name"></p>
+                        </div>
+                    </article>
+
+                    <!-- Materials card: two lists for host-provided and guest-provided materials, plus the final submit button. -->
+                    <article class="hosting-create-card hosting-create-card--materials" aria-labelledby="materials-box-title">
+                        <h2 id="materials-box-title" class="hosting-box-title">Materials</h2>
+
+                        <div class="hosting-meta-list">
+                            <h3>Materials Hosts Provide:</h3>
+                            <ul id="host-material-list"></ul>
+                            <button id="add-host-material" class="hosting-list-add" type="button" aria-label="Add provided material">+</button>
+                        </div>
+
+                        <div class="hosting-meta-list">
+                            <h3>Materials Guests Bring:</h3>
+                            <ul id="guest-material-list"></ul>
+                            <button id="add-guest-material" class="hosting-list-add" type="button" aria-label="Add guest material">+</button>
+                        </div>
+
+                        <form id="create-location-form" class="hosting-submit-row" novalidate>
+                            <button class="hosting-final-submit-btn" type="submit">Add to CommonGood</button>
+                        </form>
+                    </article>
+                </section>
+            </main>
+        </div>
+
+        <script src="../lib/dist/leaflet.js?v=7"></script>
+        <script type="text/javascript" src="../js/add.js?v=7"></script>
+    </body>
+</html>

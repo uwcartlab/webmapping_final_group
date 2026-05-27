@@ -3,27 +3,35 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width">
-            <title></title>
-
-        <!--put your external stylesheet links here-->
+        <title>CommonGood</title>
         <link rel="stylesheet" href="css/style.css">
-        <!--[if IE<9]>
-            <link rel="stylesheet" href="css/style.ie.css">
-        <![endif]-->
-
-         <!--you can also place internal styles here;
-             place these within <style> tags-->
-        
+        <link rel="stylesheet" href="lib/dist/leaflet.css">
     </head>
 
     <body>
-        <!--put your initial page content here-->
+        <div id = "title-bar">
+            <span class= "title-bar-brand">CommonGood Madison</span>
+        </div>
+        <div id="map"></div>
 
-        <!--you can also use this space for internal scripts;
-        place these within <script> tags-->
+        <!-- Welcome modal -->
+        <div id="welcome-backdrop" class="welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+            <div class="welcome-modal">
+                <h1 id="welcome-title" class="welcome-modal-title">Welcome to CommonGood</h1>
+                <p class="welcome-modal-body">
+                    CommonGood is a community resource map for the Madison, WI area.
+                    Discover local services, food resources, tool libraries, and more —
+                    all contributed by neighbors helping neighbors.
+                </p>
+                <p class="welcome-modal-body">
+                    Use the search bar to find resources by name or service type, or simply
+                    explore the map. If you're a host, log in to create and manage your own location listing.
+                </p>
+                <button id="welcome-close-btn" class="welcome-close-btn" type="button">Explore the Map</button>
+            </div>
+        </div>
 
-        <!--put your external script links here-->
+        <script src="lib/dist/leaflet.js"></script>
         <script type="text/javascript" src="js/main.js"></script>
-        <script type="text/javascript" src="lib/jquery-3.5.1.js"></script>
     </body>
 </html>

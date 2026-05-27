@@ -1,0 +1,67 @@
+<!-- this webpage will hold the frame we populate from our backend -->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>CommonGood | Locations</title>
+        <link rel="stylesheet" href="../css/style.css?v=7">
+    </head>
+
+    <!-- location.html: shows the user's profile card, their created locations, and a favorites placeholder. -->
+    <body class="app-page">
+        <div class="app-shell locations-shell">
+            <header class="profile-header">
+                <div class="profile-header-inner">
+                    <a class="profile-brand" href="../index.html">CommonGood</a>
+                    <span class="profile-header-divider" aria-hidden="true"></span>
+                    <h1 class="profile-title">Locations</h1>
+                </div>
+                <div class="app-actions">
+                    <span class="session-badge" id="session-badge">Tester mode</span>
+                    <a class="profile-link" href="../profile.html">Profile</a>
+                    <a class="primary-button" href="add.html" style="width:auto;margin-top:0;padding:0 1.4rem;text-decoration:none;">+ Create Location</a>
+                    <a class="logout-link" href="../index.html" id="logout-link">Log out</a>
+                </div>
+            </header>
+
+            <main class="locations-main">
+
+                <!-- Sidebar: profile avatar, name, edit link, and the list of user-created locations. -->
+                <aside class="locations-sidebar">
+                    <p class="locations-section-label">Your Profile</p>
+                    <div class="locations-profile-card">
+                        <img
+                            id="sidebar-avatar"
+                            class="locations-avatar"
+                            src="../img/avatar-placeholder.svg"
+                            alt="Your profile photo"
+                        >
+                        <div class="locations-profile-meta">
+                            <p class="locations-profile-name" id="sidebar-name">Guest Tester</p>
+                            <p class="locations-profile-since">Member since 2026</p>
+                        </div>
+                    </div>
+                    <a class="secondary-button locations-edit-btn" href="../profile.html">Edit Profile</a>
+
+                    <div class="locations-created-wrap">
+                        <p class="locations-section-label">Created Locations</p>
+                        <ul id="created-locations-list" class="locations-created-list"></ul>
+                        <p id="created-locations-empty" class="locations-created-empty">No locations created yet.</p>
+                    </div>
+                </aside>
+
+                <!-- Main content area: favorite locations placeholder (feature not yet implemented). -->
+                <section class="locations-content">
+                    <p class="locations-section-label">Favorite Locations</p>
+                    <div class="locations-placeholder" aria-label="No favorite locations yet">
+                        <p class="locations-placeholder-text">Add locations to your favorites!</p>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <script type="text/javascript" src="../js/locations.js?v=2"></script>
+    </body>
+</html>

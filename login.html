@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>CommonGood | Login</title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+
+    <body class="login-page">
+        <!-- Left panel: hero text introducing the app to new visitors. -->
+        <main class="login-shell">
+            <section class="login-hero">
+                <p class="eyebrow">Madison Community Resilience</p>
+                <h1>Find and share local support with CommonGood.</h1>
+                <p class="hero-copy">
+                    Connect neighbors with mutual aid, volunteer help, and community resources through a
+                    map built for care, reciprocity, and accessibility.
+                </p>
+                <div class="hero-highlights">
+                    <span>Community-led</span>
+                    <span>Map-first</span>
+                    <span>Built for mutual aid</span>
+                </div>
+            </section>
+
+            <!-- Right panel: login card with email/password form and a guest access button. -->
+            <section class="login-panel" aria-labelledby="login-title">
+                <div class="login-card">
+                    <p class="card-kicker">Welcome back</p>
+                    <h2 id="login-title">Log in to continue</h2>
+                    <p class="card-copy">
+                        This prototype starts with a login screen. Use a test login or continue as a guest
+                        tester to reach the map experience.
+                    </p>
+
+                    <form class="login-form" id="login-form">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="name@example.com" required>
+
+                        <label for="password">Password</label>
+                        <input id="password" name="password" type="password" placeholder="Enter password" required>
+
+                        <button class="primary-button" type="submit">Log in</button>
+                    </form>
+
+                    <!-- Guest button skips credentials and continues in a temporary tester session. -->
+                    <button class="secondary-button" id="guest-login" type="button">
+                        No login required - data erased when page reloads
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <script type="text/javascript" src="js/login.js"></script>
+    </body>
+</html>
